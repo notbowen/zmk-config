@@ -1,0 +1,40 @@
+if SHIELD_FUNCTOR_LEFT
+
+config ZMK_KEYBOARD_NAME
+    default "Functor L"
+
+config ZMK_SPLIT
+    default y
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+# Enable USB HID so the keyboard works over USB as well as BLE
+config ZMK_USB
+    default y
+
+# Boot protocol = standard keyboard; helps macOS and other hosts recognize it
+config ZMK_USB_BOOT
+    default y
+
+# Enable BLE so the keyboard shows up in Bluetooth and can pair (e.g. when USB isn't recognized)
+config ZMK_BLE
+    default y
+
+endif
+
+if SHIELD_FUNCTOR_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "Functor R"
+
+config ZMK_SPLIT
+    default y
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default n
+
+config ZMK_BLE
+    default y
+
+endif

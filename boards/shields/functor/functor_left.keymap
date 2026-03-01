@@ -1,0 +1,43 @@
+/*
+ * Functor split — left half keymap (positions 0–17).
+ * Full layout: 36 keys (18 left + 18 right). This file is used when building the left (central) firmware.
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+	keymap {
+		compatible = "zmk,keymap";
+
+		default_layer {
+			/*
+			 * Left:  Q W E R T | A S D F G | Z X C V B | Layer Space phantom
+			 * Right: Y U I O P | H J K L ; | N M , . / | Space Layer phantom
+			 */
+			bindings = <
+				&kp Q    &kp W    &kp E    &kp R    &kp T
+				&kp A    &kp S    &kp D    &kp F    &kp G
+				&kp Z    &kp X    &kp C    &kp V    &kp B
+				&mo 1    &kp SPACE &none
+				&kp Y    &kp U    &kp I    &kp O    &kp P
+				&kp H    &kp J    &kp K    &kp L    &kp SEMICOLON
+				&kp N    &kp M    &kp COMMA &kp DOT  &kp FSLH
+				&kp SPACE &mo 1    &none
+			>;
+		};
+
+		layer_1 {
+			bindings = <
+				&kp N1   &kp N2   &kp N3   &kp N4   &kp N5
+				&kp N6   &kp N7   &kp N8   &kp N9   &kp N0
+				&kp GRAVE &kp MINUS &kp EQUAL &kp LBRC &kp RBRC
+				&trans   &kp SPACE &none
+				&kp TILDE &kp UNDER &kp PLUS  &kp LBRC &kp RBRC
+				&kp AMPS &kp ASTRK &kp LPAR &kp RPAR &kp PIPE
+				&kp LESS_THAN &kp GREATER_THAN &kp QUESTION &kp DQT &kp COLON
+				&trans   &trans   &none
+			>;
+		};
+	};
+};

@@ -1,0 +1,8 @@
+.west/
+zephyr/
+.DS_Store
+build/
+functor_module/
+flake.lock
+modules/
+zmk/

@@ -1,0 +1,57 @@
+/*
+ * Functor split keyboard — one half: 5x3 matrix + 2 thumb keys
+ * Shared devicetree: full layout is 14 cols (7 per half) x 4 rows; 36 keys total.
+ * Matrix: cols P0–P4, P5, P7; rows P3 (thumbs), P8, P9, P10.
+ * Diode direction: col2row.
+ */
+
+#include <dt-bindings/zmk/matrix_transform.h>
+
+/ {
+	chosen {
+		zmk,kscan = &kscan0;
+		zmk,physical-layout = &physical_layout0;
+		zmk,power_led = &led0;  /* nRF onboard red LED — flash on power-on */
+		zmk,keypress_led = &led1;  /* nRF onboard green LED — on while key pressed */
+	};
+
+	kscan0: kscan0 {
+		compatible = "zmk,kscan-gpio-matrix";
+		diode-direction = "col2row";
+		wakeup-source;
+
+		/* Rows: thumb row P3, then matrix lower P8, middle P9, upper P10 (same on both halves) */
+		row-gpios
+			= <&gpio0 29 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* P3 - thumbs */
+			, <&gpio1 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* P8 - lower */
+			, <&gpio1 14 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* P9 - middle */
+			, <&gpio1 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* P10 - upper */
+			;
+		/* col-gpios set per half in functor_left.overlay / functor_right.overlay */
+	};
+
+	default_transform: keymap_transform0 {
+		compatible = "zmk,matrix-transform";
+		columns = <14>;
+		rows = <4>;
+		/* Left half (cols 0–6): upper, middle, lower, thumbs + phantom. Right half (cols 7–13): same with col-offset in overlay */
+		map = <
+			/* Left: upper, middle, lower, thumbs */
+			RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4)
+			RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4)
+			RC(1,0) RC(1,1) RC(1,2) RC(1,3) RC(1,4)
+			RC(0,5) RC(0,6) RC(0,3)
+			/* Right: upper, middle, lower, thumbs */
+			RC(3,7) RC(3,8) RC(3,9) RC(3,10) RC(3,11)
+			RC(2,7) RC(2,8) RC(2,9) RC(2,10) RC(2,11)
+			RC(1,7) RC(1,8) RC(1,9) RC(1,10) RC(1,11)
+			RC(0,12) RC(0,13) RC(0,10)
+		>;
+	};
+
+	physical_layout0: physical_layout_0 {
+		compatible = "zmk,physical-layout";
+		display-name = "Default";
+		transform = <&default_transform>;
+	};
+};
